@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enhanced Parent Portal System</title>
+  <style>
+    :root{
+      --primary:#3b82f6;
+      --primary-dark:#2563eb;
+      --secondary:#8b5cf6;
+      --success:#10b981;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --dark:#1e293b;
+      --muted:#64748b;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --border:#e2e8f0;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+      background:var(--bg);
+      color:var(--dark);
+      line-height:1.6;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    
+    /* Header */
+    header{
+      background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+      color:white;
+      padding:24px 0;
+      box-shadow:0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom:24px;
+    }
+    .header-content{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .logo-section{display:flex;align-items:center;gap:12px}
+    .logo-icon{
+      width:40px;
+      height:40px;
+      background:rgba(255,255,255,0.2);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+    }
+    h1{font-size:24px;font-weight:700}
+    .user-info{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      background:rgba(255,255,255,0.1);
+      padding:10px 16px;
+      border-radius:12px;
+      backdrop-filter:blur(10px);
+    }
+    .role-badge{
+      padding:6px 12px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.2);
+      font-size:13px;
+      font-weight:600;
+      text-transform:capitalize;
+    }
+    
+    /* Cards */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:24px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom:20px;
+      border:1px solid var(--border);
+    }
+    .card-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+      padding-bottom:16px;
+      border-bottom:2px solid var(--border);
+    }
+    .card-title{font-size:20px;font-weight:700;color:var(--dark)}
+    .card-subtitle{font-size:14px;color:var(--muted);margin-top:4px}
+    
+    /* Grid layouts */
+    .grid{display:grid;gap:20px}
+    .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .grid-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+    .main-grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    
+    /* Forms */
+    .form-group{margin-bottom:16px}
+    .form-label{
+      display:block;
+      font-size:14px;
+      font-weight:600;
+      color:var(--dark);
+      margin-bottom:6px;
+    }
+    input,select,textarea,button{
+      width:100%;
+      padding:10px 14px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:14px;
+      font-family:inherit;
+      transition:all 0.2s;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(59,130,246,0.1);
+    }
+    button{
+      background:var(--primary);
+      color:white;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      transition:all 0.2s;
+    }
+    button:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    button:active{transform:translateY(0)}
+    button.secondary{background:white;color:var(--primary);border:1px solid var(--border)}
+    button.secondary:hover{background:var(--bg)}
+    button.danger{background:var(--danger)}
+    button.success{background:var(--success)}
+    button.small{padding:6px 12px;font-size:13px;width:auto}
+    
+    /* Tables */
+    table{width:100%;border-collapse:collapse;margin-top:16px}
+    th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+    th{
+      background:var(--bg);
+      font-weight:600;
+      color:var(--dark);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+    tr:hover{background:var(--bg)}
+    
+    /* Badges & Pills */
+    .badge{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:12px;
+      font-size:12px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+    .badge.success{background:#d1fae5;color:#065f46}
+    .badge.warning{background:#fef3c7;color:#92400e}
+    .badge.danger{background:#fee2e2;color:#991b1b}
+    .badge.info{background:#dbeafe;color:#1e40af}
+    
+    /* Stats Cards */
+    .stat-card{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 4px 6px rgba(0,0,0,0.1);
+    }
+    .stat-value{font-size:32px;font-weight:700;margin:8px 0}
+    .stat-label{font-size:14px;opacity:0.9}
+    
+    /* Notifications */
+    .notification{
+      padding:12px 16px;
+      border-radius:8px;
+      margin-bottom:12px;
+      border-left:4px solid;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .notification.unread{background:#eff6ff;border-color:var(--primary)}
+    .notification.read{background:var(--bg);border-color:var(--border);opacity:0.7}
+    .notification-icon{font-size:20px}
+    .notification-content{flex:1}
+    .notification-time{font-size:12px;color:var(--muted);margin-top:4px}
+    
+    /* Student List Items */
+    .student-item{
+      padding:16px;
+      background:var(--bg);
+      border-radius:8px;
+      margin-bottom:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:all 0.2s;
+      cursor:pointer;
+      border:2px solid transparent;
+    }
+    .student-item:hover{
+      background:white;
+      border-color:var(--primary);
+      transform:translateX(4px);
+    }
+    .student-avatar{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+    }
+    
+    /* Charts */
+    .chart-container{
+      height:200px;
+      background:var(--bg);
+      border-radius:8px;
+      padding:16px;
+      margin-top:16px;
+      display:flex;
+      align-items:flex-end;
+      gap:8px;
+    }
+    .chart-bar{
+      flex:1;
+      background:linear-gradient(to top,var(--primary),var(--secondary));
+      border-radius:4px 4px 0 0;
+      position:relative;
+      transition:all 0.3s;
+    }
+    .chart-bar:hover{opacity:0.8;transform:scaleY(1.05)}
+    
+    /* Utilities */
+    .hidden{display:none!important}
+    .flex{display:flex;align-items:center;gap:12px}
+    .flex-between{display:flex;justify-content:space-between;align-items:center}
+    .text-muted{color:var(--muted);font-size:14px}
+    .text-center{text-align:center}
+    .mt-1{margin-top:8px}
+    .mt-2{margin-top:16px}
+    .mb-1{margin-bottom:8px}
+    .mb-2{margin-bottom:16px}
+    
+    /* Login Screen */
+    .login-container{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+    }
+    .login-card{
+      background:white;
+      padding:40px;
+      border-radius:16px;
+      box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);
+      width:100%;
+      max-width:400px;
+    }
+    .login-header{text-align:center;margin-bottom:32px}
+    .login-logo{
+      width:64px;
+      height:64px;
+      margin:0 auto 16px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+    }
+    
+    /* Responsive */
+    @media (max-width:900px){
+      .main-grid{grid-template-columns:1fr}
+      .container{padding:12px}
+      .header-content{flex-direction:column;gap:16px}
+    }
+    
+    /* Animations */
+    @keyframes slideIn{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .animate-in{animation:slideIn 0.3s ease-out}
+    
+    /* Progress Bar */
+    .progress-bar{
+      height:8px;
+      background:var(--border);
+      border-radius:4px;
+      overflow:hidden;
+      margin-top:8px;
+    }
+    .progress-fill{
+      height:100%;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+      border-radius:4px;
+      transition:width 0.3s;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-container">
+    <div class="login-card animate-in">
+      <div class="login-header">
+        <div class="login-logo">🎓</div>
+        <h2 style="font-size:28px;color:var(--dark)">Parent Portal</h2>
+        <p class="text-muted">Sign in to access your dashboard</p>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Login As</label>
+        <select id="roleSelect">
+          <option value="parent">Parent</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input id="username" placeholder="Enter your username" />
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="password" type="password" placeholder="Enter your password" />
+      </div>
+      
+      <button id="loginBtn" style="margin-top:24px">Sign In</button>
+      
+      <div style="margin-top:24px;padding:16px;background:var(--bg);border-radius:8px">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Demo Credentials:</div>
+        <div style="font-size:13px">
+          <strong>Teacher:</strong> teacher1 / t123<br>
+          <strong>Parent:</strong> parent1 / p123<br>
+          <strong>Admin:</strong> admin / admin
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main App -->
+  <div id="mainApp" class="hidden">
+    <header>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-icon">🎓</div>
+          <div>
+            <h1>Parent Portal System</h1>
+            <div style="font-size:14px;opacity:0.9">Academic Year 2024-2025</div>
+          </div>
+        </div>
+        <div class="user-info">
+          <div>
+            <div style="font-size:14px;opacity:0.9">Welcome back,</div>
+            <div style="font-weight:600" id="userName">User</div>
+          </div>
+          <div class="role-badge" id="userRole">Guest</div>
+          <button id="logoutBtn" class="small secondary" style="background:rgba(255,255,255,0.2);color:white;border:none">Logout</button>
+        </div>
+      </div>
+    </header>
+    
+    <div class="container">
+      <div class="main-grid">
+        <!-- Main Content Area -->
+        <div>
+          
+          <!-- Admin Dashboard -->
+          <div id="adminDash" class="hidden">
+            <div class="grid grid-3 mb-2">
+              <div class="stat-card">
+                <div class="stat-label">Total Users</div>
+                <div class="stat-value" id="totalUsers">0</div>
+              </div>
+              <div class="stat-card" style="background:linear-gradient(135deg,var(--success),#059669)">
+                <div class="stat-label">Students</div>
+                <div class="stat-value" id="totalStudents">0</div>
+              </div>
+              <div class="stat-card" style="background:linear-gradient(135deg,var(--warning),#d97706)">
+                <div class="stat-label">Active Parents</div>
+                <div class="stat-value" id="totalParents">0</div>
+              </div>
+            </div>
+            
+            <div class="card animate-in">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">User Management</div>
+                  <div class="card-subtitle">Create and manage system users</div>
+                </div>
+              </div>
+              
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label">Username</label>
+                  <input id="newUserName" placeholder="Enter username" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Role</label>
+                  <select id="newUserRole">
+                    <option value="teacher">Teacher</option>
+                    <option value="parent">Parent</option>
+                    <option value="student">Student</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input id="newUserPass" type="password" placeholder="Enter password" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input id="newUserFullName" placeholder="Enter full name" />
+                </div>
+              </div>
+              <button id="createUserBtn" class="success">Create User</button>
+            </div>
+            
+            <div class="card animate-in">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Student-Parent Assignment</div>
+                  <div class="card-subtitle">Link students to their parents</div>
+                </div>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label">Select Student</label>
+                  <select id="selectStudentAssign"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Select Parent</label>
+                  <select id="selectParentAssign"></select>
+                </div>
+              </div>
+              <button id="assignBtn" class="success">Assign Student to Parent</button>
+            </div>
+            
+            <div class="card animate-in">
+              <div class="card-header">
+                <div class="card-title">System Users</div>
+              </div>
+              <div id="userListTable"></div>
+            </div>
+          </div>
+          
+          <!-- Teacher Dashboard -->
+          <div id="teacherDash" class="hidden">
+            <div class="grid grid-3 mb-2">
+              <div class="stat-card">
+                <div class="stat-label">My Students</div>
+                <div class="stat-value" id="teacherStudentCount">0</div>
+              </div>
+              <div class="stat-card" style="background:linear-gradient(135deg,var(--success),#059669)">
+                <div class="stat-label">Grades Recorded</div>
+                <div class="stat-value" id="teacherGradeCount">0</div>
+              </div>
+              <div class="stat-card" style="background:linear-gradient(135deg,var(--warning),#d97706)">
+                <div class="stat-label">Attendance Today</div>
+                <div class="stat-value" id="attendanceToday">0</div>
+              </div>
+            </div>
+            
+            <div class="card animate-in">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Student Selection</div>
+                  <div class="card-subtitle">Choose a student to manage their records</div>
+                </div>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label">Select Student</label>
+                  <select id="teacherStudentSelect"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="opacity:0">Action</label>
+                  <button id="loadStudentBtn">Load Student</button>
+                </div>
+              </div>
+              <div id="selectedStudentInfo" class="hidden" style="margin-top:16px;padding:16px;background:var(--bg);border-radius:8px">
+                <div class="flex-between">
+                  <div class="flex">
+                    <div class="student-avatar" id="studentAvatar">JS</div>
+                    <div>
+                      <div style="font-weight:600" id="selectedStudentName">No student selected</div>
+                      <div class="text-muted" id="selectedStudentGrade">Grade 0</div>
+                    </div>
+                  </div>
+                  <span class="badge info">Selected</span>
+                </div>
+              </div>
+            </div>
+            
+            <div id="teacherForms" class="hidden">
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">📊 Record Grade</div>
+                </div>
+                <div class="grid grid-3">
+                  <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input id="subjectInput" placeholder="e.g., Mathematics" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Score</label>
+                    <input id="scoreInput" type="number" min="0" max="100" placeholder="0-100" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Term</label>
+                    <select id="termInput">
+                      <option value="Term 1">Term 1</option>
+                      <option value="Term 2">Term 2</option>
+                      <option value="Midterm">Midterm</option>
+                      <option value="Final">Final</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="saveGradeBtn" class="success">Save Grade</button>
+              </div>
+              
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">✓ Record Attendance</div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input id="attDate" type="date" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="attStatus">
+                      <option value="Present">Present</option>
+                      <option value="Absent">Absent</option>
+                      <option value="Late">Late</option>
+                      <option value="Excused">Excused</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="saveAttBtn" class="success">Save Attendance</button>
+              </div>
+              
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">📝 Add Remark</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Remark / Note</label>
+                  <textarea id="teacherNote" rows="4" placeholder="Write a remark about the student's performance or behavior..."></textarea>
+                </div>
+                <button id="saveNoteBtn" class="success">Save Remark</button>
+              </div>
+            </div>
+            
+            <div class="card animate-in">
+              <div class="card-header">
+                <div class="card-title">Class Roster</div>
+              </div>
+              <div id="classRoster"></div>
+            </div>
+          </div>
+          
+          <!-- Parent Dashboard -->
+          <div id="parentDash" class="hidden">
+            <div class="card animate-in">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">My Children</div>
+                  <div class="card-subtitle">View academic records and progress</div>
+                </div>
+              </div>
+              <div id="parentChildList"></div>
+            </div>
+            
+            <div id="childDetailView" class="hidden">
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="flex">
+                    <div class="student-avatar" id="childAvatar">JD</div>
+                    <div>
+                      <div class="card-title" id="childName">Student Name</div>
+                      <div class="card-subtitle" id="childGradeLevel">Grade 0</div>
+                    </div>
+                  </div>
+                  <button id="backToListBtn" class="small secondary">← Back to List</button>
+                </div>
+                
+                <div class="grid grid-3 mb-2">
+                  <div style="padding:16px;background:var(--bg);border-radius:8px">
+                    <div class="text-muted" style="font-size:13px">Average Grade</div>
+                    <div style="font-size:28px;font-weight:700;color:var(--success)" id="avgGrade">0</div>
+                  </div>
+                  <div style="padding:16px;background:var(--bg);border-radius:8px">
+                    <div class="text-muted" style="font-size:13px">Attendance Rate</div>
+                    <div style="font-size:28px;font-weight:700;color:var(--primary)" id="attRate">0%</div>
+                  </div>
+                  <div style="padding:16px;background:var(--bg);border-radius:8px">
+                    <div class="text-muted" style="font-size:13px">Total Remarks</div>
+                    <div style="font-size:28px;font-weight:700;color:var(--warning)" id="remarkCount">0</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">📊 Grades</div>
+                </div>
+                <div id="gradesTable"></div>
+                <div id="gradesChart" class="chart-container hidden"></div>
+              </div>
+              
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">📅 Attendance Records</div>
+                </div>
+                <div id="attendanceTable"></div>
+              </div>
+              
+              <div class="card animate-in">
+                <div class="card-header">
+                  <div class="card-title">💬 Teacher Remarks</div>
+                </div>
+                <div id="remarksList"></div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Sidebar -->
+        <div>
+          <div class="card animate-in">
+            <div class="card-header">
+              <div class="card-title">🔔 Notifications</div>
+            </div>
+            <div id="notifications"></div>
+          </div>
+          
+          <div class="card animate-in">
+            <div class="card-header">
+              <div class="card-title">⚡ Quick Actions</div>
+            </div>
+            <button id="demoSeedBtn" class="secondary mb-1">Seed Demo Data</button>
+            <button id="clearDataBtn" class="danger">Clear All Data</button>
+            <div class="text-muted mt-2" style="font-size:12px;line-height:1.5">
+              This demo uses localStorage to persist data in your browser.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Database
+const DB_KEY = 'parent_portal_enhanced_v2';
+
+function loadState(){
+  const raw = localStorage.getItem(DB_KEY);
+  if(!raw) return defaultState();
+  try{ return JSON.parse(raw); } catch(e){ return defaultState(); }
+}
+
+function saveState(s){ localStorage.setItem(DB_KEY, JSON.stringify(s)); }
+
+function defaultState(){
+  return {
+    users: [
+      {id:'admin',role:'admin',username:'admin',password:'admin',name:'Administrator'},
+      {id:'t1',role:'teacher',username:'teacher1',password:'t123',name:'Ms. Maria Santos',subjects:['Math','Science']},
+      {id:'p1',role:'parent',username:'parent1',password:'p123',name:'Mr. Juan Dela Cruz'},
+    ],
+    students:[
+      {id:'s1',name:'Juan Dela Cruz Jr.',grade_level:'7',parent_id:'p1'},
+      {id:'s2',name:'Ana Reyes',grade_level:'8',parent_id:null},
+      {id:'s3',name:'Carlos Garcia',grade_level:'7',parent_id:null}
+    ],
+    grades:[],
+    attendance:[],
+    remarks:[],
+    notifications:[]
+  }
+}
+
+let state = loadState();
+let currentUser = null;
+let selectedStudent = null;
+
+// Utilities
+const $ = id=>document.getElementById(id);
+function uid(prefix='id'){return prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
+function nowStr(){return new Date().toISOString()}
+function formatDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function getInitials(name){
+  return name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+}
+
+// Auth
+function login(username,password,role){
+  const u = state.users.find(x=>x.username===username && x.password===password && x.role===role);
+  if(!u) return false;
+  currentUser = u;
+  return true;
+}
+
+function logout(){
+  currentUser=null;
+  selectedStudent=null;
+  $('loginScreen').classList.remove('hidden');
+  $('mainApp').classList.add('hidden');
+}
+
+function showDashboard(){
+  $('loginScreen').classList.add('hidden');
+  $('mainApp').classList.remove('hidden');
+  $('userName').textContent = currentUser.name || currentUser.username;
+  $('userRole').textContent = currentUser.role;
+  
+  // Hide all dashboards
+  $('adminDash').classList.add('hidden');
+  $('teacherDash').classList.add('hidden');
+  $('parentDash').classList.add('hidden');
+  
+  // Show relevant dashboard
+  if(currentUser.role==='admin'){
+    $('adminDash').classList.remove('hidden');
+    loadAdminDashboard();
+  }
+  if(currentUser.role==='teacher'){
+    $('teacherDash').classList.remove('hidden');
+    loadTeacherDashboard();
+  }
+  if(currentUser.role==='parent'){
+    $('parentDash').classList.remove('hidden');
+    loadParentDashboard();
+  }
+  
+  loadNotifications();
+}
+
+// Admin Functions
+function loadAdminDashboard(){
+  $('totalUsers').textContent = state.users.length;
+  $('totalStudents').textContent = state.students.length;
+  $('totalParents').textContent = state.users.filter(u=>u.role==='parent').length;
+  
+  populateAdminSelects();
+  renderUserList();
+}
+
+function populateAdminSelects(){
+  const parentSel = $('selectParentAssign');
+  const studentSel = $('selectStudentAssign');
+  
+  parentSel.innerHTML = '<option value="">-- Select Parent --</option>';
+  state.users.filter(u=>u.role==='parent').forEach(p=>{
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name || p.username;
+    parentSel.appendChild(opt);
+  });
+  
+  studentSel.innerHTML = '<option value="">-- Select Student --</option>';
+  state.students.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = `${s.name} (Grade ${s.grade_level})`;
+    studentSel.appendChild(opt);
+  });
+}
+
+function renderUserList(){
+  const cont = $('userListTable');
+  if(!state.users.length){
+    cont.innerHTML = '<div class="text-muted text-center">No users found</div>';
+    return;
+  }
+  
+  let html = '<table><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th></tr></thead><tbody>';
+  state.users.forEach(u=>{
+    html += `<tr>
+      <td><strong>${u.username}</strong></td>
+      <td>${u.name||'--'}</td>
+      <td><span class="badge info">${u.role}</span></td>
+      <td><span class="badge success">Active</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function createUser(){
+  const username = $('newUserName').value.trim();
+  const role = $('newUserRole').value;
+  const password = $('newUserPass').value || '123';
+  const fullName = $('newUserFullName').value.trim() || username;
+  
+  if(!username){
+    alert('Please enter a username');
+    return;
+  }
+  
+  if(state.users.find(u=>u.username===username)){
+    alert('Username already exists');
+    return;
+  }
+  
+  const newUser = {
+    id: uid('user'),
+    role,
+    username,
+    password,
+    name: fullName
+  };
+  
+  state.users.push(newUser);
+  
+  if(role==='student'){
+    state.students.push({
+      id: uid('s'),
+      name: fullName,
+      grade_level: '7',
+      parent_id: null
+    });
+  }
+  
+  saveState(state);
+  alert('User created successfully!');
+  
+  $('newUserName').value = '';
+  $('newUserPass').value = '';
+  $('newUserFullName').value = '';
+  
+  loadAdminDashboard();
+}
+
+function assignStudentToParent(){
+  const studentId = $('selectStudentAssign').value;
+  const parentId = $('selectParentAssign').value;
+  
+  if(!studentId || !parentId){
+    alert('Please select both student and parent');
+    return;
+  }
+  
+  const student = state.students.find(s=>s.id===studentId);
+  if(!student){
+    alert('Student not found');
+    return;
+  }
+  
+  student.parent_id = parentId;
+  saveState(state);
+  
+  const parent = state.users.find(u=>u.id===parentId);
+  state.notifications.push({
+    id: uid('n'),
+    parent_id: parentId,
+    message: `${student.name} has been linked to your account`,
+    date: nowStr(),
+    read: false
+  });
+  saveState(state);
+  
+  alert(`${student.name} assigned to ${parent.name}`);
+  populateAdminSelects();
+}
+
+// Teacher Functions
+function loadTeacherDashboard(){
+  const myStudents = state.students.length;
+  const myGrades = state.grades.filter(g=>g.teacher_id===currentUser.id).length;
+  const today = new Date().toISOString().split('T')[0];
+  const todayAtt = state.attendance.filter(a=>a.date===today && a.teacher_id===currentUser.id).length;
+  
+  $('teacherStudentCount').textContent = myStudents;
+  $('teacherGradeCount').textContent = myGrades;
+  $('attendanceToday').textContent = todayAtt;
+  
+  populateTeacherStudentSelect();
+  renderClassRoster();
+  
+  $('attDate').valueAsDate = new Date();
+}
+
+function populateTeacherStudentSelect(){
+  const sel = $('teacherStudentSelect');
+  sel.innerHTML = '<option value="">-- Select a student --</option>';
+  
+  state.students.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = `${s.name} (Grade ${s.grade_level})`;
+    sel.appendChild(opt);
+  });
+}
+
+function loadStudent(){
+  const studentId = $('teacherStudentSelect').value;
+  if(!studentId){
+    alert('Please select a student');
+    return;
+  }
+  
+  selectedStudent = state.students.find(s=>s.id===studentId);
+  if(!selectedStudent){
+    alert('Student not found');
+    return;
+  }
+  
+  $('selectedStudentInfo').classList.remove('hidden');
+  $('teacherForms').classList.remove('hidden');
+  $('selectedStudentName').textContent = selectedStudent.name;
+  $('selectedStudentGrade').textContent = `Grade ${selectedStudent.grade_level}`;
+  $('studentAvatar').textContent = getInitials(selectedStudent.name);
+}
+
+function renderClassRoster(){
+  const cont = $('classRoster');
+  if(!state.students.length){
+    cont.innerHTML = '<div class="text-muted text-center">No students found</div>';
+    return;
+  }
+  
+  let html = '<table><thead><tr><th>Student</th><th>Grade</th><th>Parent</th><th>Action</th></tr></thead><tbody>';
+  state.students.forEach(s=>{
+    const parent = state.users.find(u=>u.id===s.parent_id);
+    html += `<tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.grade_level}</td>
+      <td>${parent ? parent.name : '<span class="badge warning">No Parent</span>'}</td>
+      <td><button class="small" onclick="selectStudentFromRoster('${s.id}')">Select</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function selectStudentFromRoster(studentId){
+  $('teacherStudentSelect').value = studentId;
+  loadStudent();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function saveGrade(){
+  if(!selectedStudent){
+    alert('Please select a student first');
+    return;
+  }
+  
+  const subject = $('subjectInput').value.trim();
+  const score = parseFloat($('scoreInput').value);
+  const term = $('termInput').value;
+  
+  if(!subject){
+    alert('Please enter a subject');
+    return;
+  }
+  
+  if(isNaN(score) || score < 0 || score > 100){
+    alert('Please enter a valid score (0-100)');
+    return;
+  }
+  
+  const grade = {
+    id: uid('g'),
+    student_id: selectedStudent.id,
+    subject,
+    score,
+    term,
+    teacher_id: currentUser.id,
+    date: nowStr()
+  };
+  
+  state.grades.push(grade);
+  
+  if(selectedStudent.parent_id){
+    state.notifications.push({
+      id: uid('n'),
+      parent_id: selectedStudent.parent_id,
+      message: `New grade posted: ${subject} - ${score}/100 for ${selectedStudent.name}`,
+      date: nowStr(),
+      read: false
+    });
+  }
+  
+  saveState(state);
+  alert('Grade saved successfully!');
+  
+  $('subjectInput').value = '';
+  $('scoreInput').value = '';
+  
+  loadTeacherDashboard();
+}
+
+function saveAttendance(){
+  if(!selectedStudent){
+    alert('Please select a student first');
+    return;
+  }
+  
+  const date = $('attDate').value;
+  const status = $('attStatus').value;
+  
+  if(!date){
+    alert('Please select a date');
+    return;
+  }
+  
+  const att = {
+    id: uid('a'),
+    student_id: selectedStudent.id,
+    date,
+    status,
+    teacher_id: currentUser.id
+  };
+  
+  state.attendance.push(att);
+  
+  if(selectedStudent.parent_id && status !== 'Present'){
+    state.notifications.push({
+      id: uid('n'),
+      parent_id: selectedStudent.parent_id,
+      message: `Attendance alert: ${selectedStudent.name} marked as ${status} on ${date}`,
+      date: nowStr(),
+      read: false
+    });
+  }
+  
+  saveState(state);
+  alert('Attendance saved successfully!');
+  
+  loadTeacherDashboard();
+}
+
+function saveRemark(){
+  if(!selectedStudent){
+    alert('Please select a student first');
+    return;
+  }
+  
+  const message = $('teacherNote').value.trim();
+  
+  if(!message){
+    alert('Please write a remark');
+    return;
+  }
+  
+  const remark = {
+    id: uid('r'),
+    student_id: selectedStudent.id,
+    teacher_id: currentUser.id,
+    message,
+    date: nowStr()
+  };
+  
+  state.remarks.push(remark);
+  
+  if(selectedStudent.parent_id){
+    state.notifications.push({
+      id: uid('n'),
+      parent_id: selectedStudent.parent_id,
+      message: `New remark from ${currentUser.name} about ${selectedStudent.name}`,
+      date: nowStr(),
+      read: false
+    });
+  }
+  
+  saveState(state);
+  alert('Remark saved successfully!');
+  
+  $('teacherNote').value = '';
+}
+
+// Parent Functions
+function loadParentDashboard(){
+  const myChildren = state.students.filter(s=>s.parent_id===currentUser.id);
+  
+  const cont = $('parentChildList');
+  
+  if(!myChildren.length){
+    cont.innerHTML = '<div class="text-center" style="padding:40px"><div style="font-size:48px;opacity:0.3">👨‍👩‍👧‍👦</div><div class="text-muted mt-1">No children linked to your account</div><div class="text-muted" style="font-size:13px;margin-top:8px">Contact the administrator to link students</div></div>';
+    return;
+  }
+  
+  cont.innerHTML = '';
+  myChildren.forEach(child=>{
+    const grades = state.grades.filter(g=>g.student_id===child.id);
+    const avgGrade = grades.length ? (grades.reduce((sum,g)=>sum+g.score,0)/grades.length).toFixed(1) : 'N/A';
+    
+    const div = document.createElement('div');
+    div.className = 'student-item';
+    div.innerHTML = `
+      <div class="flex">
+        <div class="student-avatar">${getInitials(child.name)}</div>
+        <div>
+          <div style="font-weight:600;font-size:16px">${child.name}</div>
+          <div class="text-muted">Grade ${child.grade_level} • Avg: ${avgGrade}</div>
+        </div>
+      </div>
+      <button class="small">View Details →</button>
+    `;
+    div.onclick = ()=>viewChildDetails(child.id);
+    cont.appendChild(div);
+  });
+}
+
+function viewChildDetails(childId){
+  const child = state.students.find(s=>s.id===childId);
+  if(!child) return;
+  
+  $('parentChildList').classList.add('hidden');
+  $('childDetailView').classList.remove('hidden');
+  
+  $('childName').textContent = child.name;
+  $('childGradeLevel').textContent = `Grade ${child.grade_level}`;
+  $('childAvatar').textContent = getInitials(child.name);
+  
+  // Calculate stats
+  const grades = state.grades.filter(g=>g.student_id===child.id);
+  const avgGrade = grades.length ? (grades.reduce((sum,g)=>sum+g.score,0)/grades.length).toFixed(1) : '0';
+  
+  const attendance = state.attendance.filter(a=>a.student_id===child.id);
+  const presentCount = attendance.filter(a=>a.status==='Present').length;
+  const attRate = attendance.length ? ((presentCount/attendance.length)*100).toFixed(0) : '0';
+  
+  const remarks = state.remarks.filter(r=>r.student_id===child.id);
+  
+  $('avgGrade').textContent = avgGrade;
+  $('attRate').textContent = attRate + '%';
+  $('remarkCount').textContent = remarks.length;
+  
+  renderGradesTable(child.id);
+  renderGradesChart(child.id);
+  renderAttendanceTable(child.id);
+  renderRemarksList(child.id);
+}
+
+function renderGradesTable(studentId){
+  const grades = state.grades.filter(g=>g.student_id===studentId);
+  const cont = $('gradesTable');
+  
+  if(!grades.length){
+    cont.innerHTML = '<div class="text-muted text-center" style="padding:20px">No grades recorded yet</div>';
+    return;
+  }
+  
+  let html = '<table><thead><tr><th>Subject</th><th>Score</th><th>Term</th><th>Teacher</th><th>Date</th></tr></thead><tbody>';
+  grades.sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(g=>{
+    const teacher = state.users.find(u=>u.id===g.teacher_id);
+    const badge = g.score >= 90 ? 'success' : g.score >= 75 ? 'info' : 'warning';
+    html += `<tr>
+      <td><strong>${g.subject}</strong></td>
+      <td><span class="badge ${badge}">${g.score}</span></td>
+      <td>${g.term}</td>
+      <td>${teacher?.name||'Teacher'}</td>
+      <td class="text-muted" style="font-size:13px">${formatDate(g.date)}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function renderGradesChart(studentId){
+  const grades = state.grades.filter(g=>g.student_id===studentId);
+  const cont = $('gradesChart');
+  
+  if(grades.length < 2){
+    cont.classList.add('hidden');
+    return;
+  }
+  
+  cont.classList.remove('hidden');
+  cont.innerHTML = '';
+  
+  const maxScore = 100;
+  grades.slice(-6).forEach(g=>{
+    const bar = document.createElement('div');
+    bar.className = 'chart-bar';
+    bar.style.height = (g.score/maxScore*100) + '%';
+    bar.title = `${g.subject}: ${g.score}`;
+    cont.appendChild(bar);
+  });
+}
+
+function renderAttendanceTable(studentId){
+  const attendance = state.attendance.filter(a=>a.student_id===studentId);
+  const cont = $('attendanceTable');
+  
+  if(!attendance.length){
+    cont.innerHTML = '<div class="text-muted text-center" style="padding:20px">No attendance records yet</div>';
+    return;
+  }
+  
+  let html = '<table><thead><tr><th>Date</th><th>Status</th><th>Teacher</th></tr></thead><tbody>';
+  attendance.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,20).forEach(a=>{
+    const teacher = state.users.find(u=>u.id===a.teacher_id);
+    const badge = a.status==='Present' ? 'success' : a.status==='Late' ? 'warning' : 'danger';
+    html += `<tr>
+      <td>${a.date}</td>
+      <td><span class="badge ${badge}">${a.status}</span></td>
+      <td>${teacher?.name||'Teacher'}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function renderRemarksList(studentId){
+  const remarks = state.remarks.filter(r=>r.student_id===studentId);
+  const cont = $('remarksList');
+  
+  if(!remarks.length){
+    cont.innerHTML = '<div class="text-muted text-center" style="padding:20px">No remarks yet</div>';
+    return;
+  }
+  
+  cont.innerHTML = '';
+  remarks.sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(r=>{
+    const teacher = state.users.find(u=>u.id===r.teacher_id);
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:12px;padding:16px;background:var(--bg);border-radius:8px;border-left:4px solid var(--primary)';
+    div.innerHTML = `
+      <div class="flex-between mb-1">
+        <strong>${teacher?.name||'Teacher'}</strong>
+        <span class="text-muted" style="font-size:12px">${formatDate(r.date)}</span>
+      </div>
+      <div style="line-height:1.6">${r.message}</div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function backToChildList(){
+  $('parentChildList').classList.remove('hidden');
+  $('childDetailView').classList.add('hidden');
+}
+
+// Notifications
+function loadNotifications(){
+  const cont = $('notifications');
+  let notifications = [];
+  
+  if(currentUser.role === 'parent'){
+    notifications = state.notifications.filter(n=>n.parent_id===currentUser.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  } else if(currentUser.role === 'admin'){
+    notifications = state.notifications.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,10);
+  } else {
+    notifications = [];
+  }
+  
+  if(!notifications.length){
+    cont.innerHTML = '<div class="text-muted text-center" style="padding:20px">No notifications</div>';
+    return;
+  }
+  
+  cont.innerHTML = '';
+  notifications.slice(0,15).forEach(n=>{
+    const div = document.createElement('div');
+    div.className = `notification ${n.read?'read':'unread'}`;
+    div.innerHTML = `
+      <div class="notification-icon">${n.read?'📭':'📬'}</div>
+      <div class="notification-content">
+        <div>${n.message}</div>
+        <div class="notification-time">${formatDate(n.date)}</div>
+      </div>
+    `;
+    div.onclick = ()=>{
+      n.read = true;
+      saveState(state);
+      loadNotifications();
+    };
+    cont.appendChild(div);
+  });
+}
+
+// Demo Data
+function seedDemo(){
+  if(!confirm('This will add sample data. Continue?')) return;
+  
+  // Add sample grades
+  state.grades.push(
+    {id:uid('g'),student_id:'s1',subject:'Mathematics',score:88,term:'Term 1',teacher_id:'t1',date:nowStr()},
+    {id:uid('g'),student_id:'s1',subject:'English',score:92,term:'Term 1',teacher_id:'t1',date:nowStr()},
+    {id:uid('g'),student_id:'s1',subject:'Science',score:85,term:'Term 1',teacher_id:'t1',date:nowStr()},
+    {id:uid('g'),student_id:'s1',subject:'Mathematics',score:91,term:'Term 2',teacher_id:'t1',date:nowStr()},
+    {id:uid('g'),student_id:'s2',subject:'Mathematics',score:78,term:'Term 1',teacher_id:'t1',date:nowStr()}
+  );
+  
+  // Add sample attendance
+  const today = new Date();
+  for(let i=0; i<10; i++){
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    state.attendance.push({
+      id:uid('a'),
+      student_id:'s1',
+      date:date.toISOString().split('T')[0],
+      status:i%5===0?'Absent':'Present',
+      teacher_id:'t1'
+    });
+  }
+  
+  // Add sample remarks
+  state.remarks.push(
+    {id:uid('r'),student_id:'s1',teacher_id:'t1',message:'Excellent participation in class discussions',date:nowStr()},
+    {id:uid('r'),student_id:'s1',teacher_id:'t1',message:'Shows great improvement in problem-solving',date:nowStr()}
+  );
+  
+  // Add notifications
+  state.notifications.push(
+    {id:uid('n'),parent_id:'p1',message:'Grades updated for Juan Dela Cruz Jr.',date:nowStr(),read:false},
+    {id:uid('n'),parent_id:'p1',message:'New remark posted by Ms. Maria Santos',date:nowStr(),read:false}
+  );
+  
+  saveState(state);
+  alert('Demo data added successfully!');
+  location.reload();
+}
+
+function clearData(){
+  if(!confirm('This will delete ALL data. Are you sure?')) return;
+  localStorage.removeItem(DB_KEY);
+  location.reload();
+}
+
+// Event Listeners
+window.addEventListener('load',()=>{
+  // Login
+  $('loginBtn').addEventListener('click',()=>{
+    const role = $('roleSelect').value;
+    const username = $('username').value.trim();
+    const password = $('password').value;
+    
+    if(!login(username,password,role)){
+      alert('Invalid credentials. Please try again.');
+      return;
+    }
+    
+    showDashboard();
+  });
+  
+  $('logoutBtn').addEventListener('click',logout);
+  
+  // Admin
+  $('createUserBtn').addEventListener('click',createUser);
+  $('assignBtn').addEventListener('click',assignStudentToParent);
+  
+  // Teacher
+  $('loadStudentBtn').addEventListener('click',loadStudent);
+  $('saveGradeBtn').addEventListener('click',saveGrade);
+  $('saveAttBtn').addEventListener('click',saveAttendance);
+  $('saveNoteBtn').addEventListener('click',saveRemark);
+  
+  // Parent
+  $('backToListBtn').addEventListener('click',backToChildList);
+  
+  // Quick Actions
+  $('demoSeedBtn').addEventListener('click',seedDemo);
+  $('clearDataBtn').addEventListener('click',clearData);
+  
+  // Enter key for login
+  ['username','password'].forEach(id=>{
+    $(id).addEventListener('keypress',e=>{
+      if(e.key==='Enter') $('loginBtn').click();
+    });
+  });
+});
+</script>
+</body>
+</html>
